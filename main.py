@@ -31,19 +31,31 @@ Why this line, beat by beat:
    placing it last in the list quietly implies it is also the most the
    sender ever managed in person.
 
-4. The em dash is a timing device. It forces a small pause before the
-   verdict, the way a stand-up comic lets a setup settle before the tag.
-   "honestly" then signals a confession, which primes the reader for
-   something unflattering.
+4. The em dash is a timing device, and its length matters. A comma would
+   rush the verdict; a full stop would let the energy leak out and turn
+   the tag into a separate, weaker sentence. The dash holds exactly one
+   beat of silence — long enough for the reader to finish the list and
+   start expecting the usual apology, short enough that the list is still
+   ringing in their head when the verdict arrives. "honestly" then does
+   double duty inside that beat: it is the confession word, so it primes
+   the reader for something unflattering, and it is also a speed bump
+   that delays the punch by two syllables, which makes the final word
+   hit harder when it finally comes.
 
 5. "it's an upgrade" lands the punch on the final word, where a punchline
-   belongs. It is the shortest possible verdict, it reverses the expected
-   apology ("sorry for the inconvenience") into a boast, and it completes
-   the logic of the whole line: if the auto-reply nods, promises nothing,
-   and makes you feel heard, and that is an upgrade, the reader instantly
-   reconstructs what the sender must be like in person. The joke never has
-   to describe the sender; the reader does it themselves, which is why it
-   feels personal rather than generic.
+   belongs, and nothing trails after it to bleed the laugh. That is the
+   whole timing trick: the most surprising word in the line is also the
+   last word, so the reader's eye stops exactly where the joke peaks.
+   "Upgrade" is also a piece of borrowed corporate vocabulary — the word
+   from software releases and performance reviews — turned against the
+   sender, which is why it stings more than a plain insult like "better"
+   would. It reverses the expected apology ("sorry for the
+   inconvenience") into a boast, and it completes the logic of the whole
+   line: if the auto-reply nods, promises nothing, and makes you feel
+   heard, and that is an upgrade, the reader instantly reconstructs what
+   the sender must be like in person. The joke never has to describe the
+   sender; the reader does it themselves, which is why it feels personal
+   rather than generic.
 
 The line is 148 characters, comfortably inside the 200-character limit,
 and short enough to read in one breath. That tightness matters for
@@ -53,6 +65,12 @@ only the standard library, and makes no network requests.
 """
 
 # The one-liner: 148 characters, well under the 200-character limit.
+# The string is split at the joke's own seams, not at arbitrary column
+# widths: setup, then the rule-of-three list, then the confession beat
+# ("honestly") and the final-word punch. Keeping the breaks on those
+# seams means anyone editing one beat can see exactly which part of the
+# timing they are touching, instead of reflowing the line and quietly
+# moving the punch off the last word.
 LINE = (
     "I'm out of office, so this auto-reply will do my job: nod politely, "
     "promise absolutely nothing, and make you feel heard — honestly, "
